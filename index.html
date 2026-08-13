@@ -3,28 +3,43 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Todo App</title>
-
+    <title>Nebula Tasks ✦</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <div class="todo-container">
-      <h1>My Todo List</h1>
+    <div id="starfield"></div>
+    <!-- animated background stars -->
+
+    <div class="app">
+      <header>
+        <h1>✦ Nebula Tasks</h1>
+        <p class="sub">Chart your course through the stars</p>
+      </header>
+
       <div class="input-section">
-        <input
-          type="text"
-          id="task-input"
-          placeholder="Add a new task..."
-          required
-        />
-        <button id="add-button">Add Task</button>
+        <input type="text" id="task-input" placeholder="Name your star..." />
+        <button id="add-btn">Launch 🚀</button>
       </div>
-      <p>Total tasks: <span id="task-count">0</span></p>
-      <ul id="task-list"></ul>
-      <button id="clear-button">Clear All Tasks</button>
+
+      <div class="stats-bar">
+        <span id="remaining-count" class="glow-text"
+          >0 stars in your constellation</span
+        >
+        <div class="filter-group">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="active">Active</button>
+          <button class="filter-btn" data-filter="completed">Exploded</button>
+        </div>
+        <button id="clear-btn" class="danger-btn">🕳️ Black Hole</button>
+      </div>
+
+      <ul id="task-list" class="task-list"></ul>
+
+      <div id="empty-state" class="empty-state hidden">
+        <p>🌠 The cosmos is silent. Launch a new star!</p>
+      </div>
     </div>
 
-    <!-- External JavaScript -->
     <script src="script.js"></script>
   </body>
 </html>
